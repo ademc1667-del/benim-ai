@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Benim AI</title>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#0f1115; color:#f3f5f8; padding:16px; }
+    .box { max-width:640px; margin:0 auto; background:#171a21; border-radius:14px; padding:16px; }
+    label { display:block; font-size:12px; color:#9aa3b2; margin-top:10px; }
+    input, textarea, button { width:100%; box-sizing:border-box; border-radius:10px; border:1px solid #2a2f3a; background:#0f1115; color:#f3f5f8; padding:10px; font-size:14px; }
+    button { background:#2563eb; border:none; font-weight:700; margin-top:12px; }
+    pre { white-space:pre-wrap; background:#0b0d10; padding:12px; border-radius:10px; margin-top:12px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <label>Asistan Adı</label>
+    <input id="appName" value="Benim AI" />
+    <label>Sistem Kuralı</label>
+    <textarea id="sysPrompt" rows="3">Kısa 9:16 video için kanca, akış ve İngilizce sahne promptu üret.</textarea>
+    <label>Konu</label>
+    <input id="topic" placeholder="Video konusunu yaz" />
+    <button id="genBtn">Üret</button>
+    <pre id="out">Çıktı burada görünecek.</pre>
+  </div>
+  <script>
+    const out = document.getElementById("out");
+    const sysEl = document.getElementById("sysPrompt");
+    const nameEl = document.getElementById("appName");
+    const topicEl = document.getElementById("topic");
+    document.getElementById("genBtn").onclick = () => {
+      const t = topicEl.value || "Genel konu";
+      out.textContent = `[${nameEl.value}]\nKanca: ${t}\nAkış: Kısa sahneler.\nPrompt: vertical 9:16 shot, ${t}, clean lighting.`;
+    };
+  </script>
+</body>
+</html>
