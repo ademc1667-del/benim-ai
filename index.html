@@ -25,14 +25,28 @@
     <pre id="out">Çıktı burada görünecek.</pre>
   </div>
   <script>
-    const out = document.getElementById("out");
-    const sysEl = document.getElementById("sysPrompt");
-    const nameEl = document.getElementById("appName");
-    const topicEl = document.getElementById("topic");
-    document.getElementById("genBtn").onclick = () => {
-      const t = topicEl.value || "Genel konu";
-      out.textContent = `[${nameEl.value}]\nKanca: ${t}\nAkış: Kısa sahneler.\nPrompt: vertical 9:16 shot, ${t}, clean lighting.`;
-    };
-  </script>
+  const out = document.getElementById("out");
+  const sysEl = document.getElementById("sysPrompt");
+  const nameEl = document.getElementById("appName");
+  const topicEl = document.getElementById("topic");
+
+  document.getElementById("genBtn").onclick = async () => {
+    const topic = topicEl.value.trim() || "Kısa Shorts fikri ver.";
+    const prompt = `${sysEl.value}\nKonu: ${topic}`;
+    out.textContent = "Üretiliyor...";
+
+    try {
+      const res = await fetch("https://morning-dew-f63b.ademc1667.workers.dev", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      out.textContent = `[${nameEl.value}]\n${data.text || data.error || "Yanıt alınamadı."}`;
+    } catch (e) {
+      out.textContent = `Bağlantı hatası: ${e.message}`;
+    }
+  };
+</script>
 </body>
 </html>
